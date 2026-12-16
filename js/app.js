@@ -276,7 +276,7 @@ function renderOutfitDetail(seasonKey, outfitId) {
   if (!season || !o) return renderOutfits(seasonKey);
   setChrome(esc(o.title), `outfits/${seasonKey}`);
 
-  // 표기 순서: 아우터 + 상의 + 하의 + 가방/머플러 + 양말 + 신발
+  // 표기 순서: 아우터 + 상의 + 하의 + 양말 + 신발 + 악세사리(가방/머플러)
   const accRows = (o.acc || [])
     .map((id) => {
       const slot = ITEM_BY_ID[id]?.category === "bag" ? "가방" : "머플러";
@@ -299,9 +299,9 @@ function renderOutfitDetail(seasonKey, outfitId) {
       ${o.outer ? outfitRowHTML("아우터", o.outer) : ""}
       ${o.top ? outfitRowHTML("상의", o.top) : ""}
       ${o.bottom ? outfitRowHTML("하의", o.bottom) : ""}
-      ${accRows}
       ${socksRow}
       ${o.shoes ? outfitRowHTML("신발", o.shoes) : ""}
+      ${accRows}
       ${o.note ? `<div class="outfit-note">${esc(o.note)}</div>` : ""}
     </div>`;
 }
