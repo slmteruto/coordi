@@ -151,6 +151,28 @@ main { padding: 16px; }
 .tile .t-count { color: var(--ink-soft); font-size: 0.78rem; margin-top: 3px; }
 
 /* ---------- 아이템 리스트 ---------- */
+.sort-bar {
+  display: flex;
+  gap: 8px;
+  margin: 2px 0 14px;
+}
+.sort-btn {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.sort-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
 .sub-heading {
   font-size: 0.85rem;
   font-weight: 700;

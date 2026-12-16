@@ -105,22 +105,78 @@ function renderCategoryGrid() {
   );
 }
 
+// 색상 정렬용 그룹 (밝은 색 → 어두운 색 순)
+const COLOR_GROUPS = [
+  { label: "화이트", match: ["화이트", "Panna"] },
+  { label: "아이보리·오트밀", match: ["아이보리", "오트밀"] },
+  { label: "베이지", match: ["베이지", "멜란지베이지", "머쉬룸", "타우페"] },
+  { label: "브라운", match: ["브라운", "딥브라운", "연브라운", "코요테"] },
+  { label: "올리브·카키", match: ["올리브", "올리브그레이", "연올리브", "진한 올리브", "카키"] },
+  { label: "그린", match: ["그린", "세이지그린"] },
+  { label: "네이비", match: ["네이비", "다크네이비", "연네이비"] },
+  { label: "청(데님)", match: ["진청", "중청", "연청", "흑청", "블랙워싱"] },
+  { label: "그레이·차콜", match: ["그레이", "리드그레이", "차콜", "연차콜"] },
+  { label: "블랙", match: ["블랙"] },
+  { label: "레드·버건디", match: ["레드", "버건디", "주황"] },
+  { label: "기타", match: [] },
+];
+
+function colorGroupLabel(item) {
+  const first = (item.color || "").split(/[,/]/)[0].trim();
+  const g = COLOR_GROUPS.find((g) => g.match.includes(first));
+  return g ? g.label : "기타";
+}
+
+const SORT_MODES = [
+  { key: "sub", label: "분류" },
+  { key: "color", label: "색상" },
+  { key: "brand", label: "브랜드" },
+];
+let listSortMode = "sub";
+
 function renderItemList(catKey) {
   const cat = CAT_BY_KEY[catKey];
   if (!cat) return renderCategoryGrid();
   setChrome(cat.label, "list");
 
   const items = WARDROBE_ITEMS.filter((i) => i.category === catKey);
-  // 하위 카테고리(패딩/코트/니트...) 순서 유지하며 그룹핑
-  const subs = [...new Set(items.map((i) => i.sub))];
-  $app.innerHTML = subs
-    .map((sub) => {
-      const group = items.filter((i) => i.sub === sub);
+
+  // 정렬 모드에 따라 { 그룹제목: 아이템[] } 목록 생성
+  let groups;
+  if (listSortMode === "color") {
+    groups = COLOR_GROUPS.map((g) => [g.label, items.filter((i) => colorGroupLabel(i) === g.label)]);
+  } else if (listSortMode === "brand") {
+    const brands = [...new Set(items.map((i) => i.brand))].sort((a, b) => a.localeCompare(b, "ko"));
+    groups = brands.map((b) => [b, items.filter((i) => i.brand === b)]);
+  } else {
+    const subs = [...new Set(items.map((i) => i.sub))];
+    groups = subs.map((s) => [s, items.filter((i) => i.sub === s)]);
+  }
+  groups = groups.filter(([, g]) => g.length);
+
+  const sortBar = `
+    <div class="sort-bar">
+      ${SORT_MODES.map(
+        (m) => `<button class="sort-btn${m.key === listSortMode ? " active" : ""}" data-sort="${m.key}">${m.label}</button>`
+      ).join("")}
+    </div>`;
+
+  const body = groups
+    .map(([title, group]) => {
       const cards = group.map((i) => itemCardHTML(i)).join("");
-      const heading = subs.length > 1 ? `<div class="sub-heading">${esc(sub)} · ${group.length}</div>` : "";
+      const heading =
+        groups.length > 1 ? `<div class="sub-heading">${esc(title)} · ${group.length}</div>` : "";
       return heading + cards;
     })
     .join("");
+
+  $app.innerHTML = sortBar + body;
+  $app.querySelectorAll("[data-sort]").forEach((el) =>
+    el.addEventListener("click", () => {
+      listSortMode = el.dataset.sort;
+      renderItemList(catKey);
+    })
+  );
 }
 
 function itemCardHTML(i) {
