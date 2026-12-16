@@ -270,8 +270,8 @@ function renderOutfits(seasonKey) {
   );
 }
 
-// 콜라주 셀: 이미지가 있으면 사진, 없으면 카테고리 약어 플레이스홀더
-function collageCellHTML(itemId, area) {
+// 콜라주 조각: 누끼(배경 제거) 사진 가정, 없으면 약어 플레이스홀더
+function collagePieceHTML(itemId, pos) {
   const item = ITEM_BY_ID[itemId];
   if (!item) return "";
   const abbr = CAT_BY_KEY[item.category]?.icon || "ITEM";
@@ -279,21 +279,21 @@ function collageCellHTML(itemId, area) {
     ? `<img src="${esc(item.img)}" alt="${esc(item.name)}" loading="lazy"
         onerror="this.outerHTML='<div class=\\'ph\\'>${abbr}</div>'">`
     : `<div class="ph">${abbr}</div>`;
-  return `<div class="c-cell ${area}">${inner}</div>`;
+  return `<div class="c-piece ${pos}">${inner}</div>`;
 }
 
-// 코디 콜라주: 아우터 크게 + 상의/하의, 아래 줄에 신발·악세사리
+// 코디 콜라주: 한 캔버스 위에 실제 착장처럼 겹쳐 배치
+// 아우터(뒤) ← 상의(앞) 겹침, 그 아래 하의, 신발은 하단, 악세사리는 빈 곳
 function collageHTML(o) {
-  const strip = [o.shoes, ...(o.acc || [])]
-    .filter(Boolean)
-    .map((id) => collageCellHTML(id, ""))
-    .join("");
+  const acc = o.acc || [];
   return `
     <div class="collage ${o.outer ? "with-outer" : "no-outer"}">
-      ${o.outer ? collageCellHTML(o.outer, "c-outer") : ""}
-      ${o.top ? collageCellHTML(o.top, "c-top") : ""}
-      ${o.bottom ? collageCellHTML(o.bottom, "c-bottom") : ""}
-      ${strip ? `<div class="c-strip">${strip}</div>` : ""}
+      ${o.outer ? collagePieceHTML(o.outer, "p-outer") : ""}
+      ${o.top ? collagePieceHTML(o.top, "p-top") : ""}
+      ${o.bottom ? collagePieceHTML(o.bottom, "p-bottom") : ""}
+      ${o.shoes ? collagePieceHTML(o.shoes, "p-shoes") : ""}
+      ${acc[0] ? collagePieceHTML(acc[0], "p-acc1") : ""}
+      ${acc[1] ? collagePieceHTML(acc[1], "p-acc2") : ""}
     </div>`;
 }
 
