@@ -271,10 +271,8 @@ main { padding: 16px; }
   line-height: 1.55;
 }
 
-/* 코디 콜라주 — 누끼 사진을 한 캔버스에 착장처럼 겹쳐 배치 */
-.collage {
-  position: relative;
-  height: 480px;
+/* 코디 완성 이미지 (코디당 한 장) */
+.outfit-hero {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -282,48 +280,22 @@ main { padding: 16px; }
   margin-bottom: 14px;
   overflow: hidden;
 }
-.c-piece {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.c-piece img {
+.outfit-hero img {
+  display: block;
   width: 100%;
-  height: 100%;
+  max-height: 540px;
   object-fit: contain;
-  mix-blend-mode: multiply; /* 흰 배경 사진도 누끼처럼 보이게 */
 }
-.c-piece .ph {
-  width: 100%;
-  height: 100%;
+.outfit-hero .ph {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px dashed var(--line);
-  border-radius: 14px;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  height: 300px;
+  font-size: 0.85rem;
+  font-weight: 700;
   color: var(--ink-soft);
-  opacity: 0.75;
   background: var(--bg);
 }
-
-/* 아우터 있는 착장: 아우터(뒤) + 상의(앞) 겹침, 아래로 하의, 하단에 신발 */
-.with-outer .p-outer  { left: 2%;  top: 2%;  width: 56%; height: 48%; transform: rotate(-4deg); z-index: 1; }
-.with-outer .p-top    { left: 42%; top: 7%;  width: 42%; height: 38%; transform: rotate(3deg);  z-index: 3; }
-.with-outer .p-bottom { left: 20%; top: 40%; width: 42%; height: 52%; transform: rotate(1deg);  z-index: 2; }
-.with-outer .p-shoes  { left: 64%; top: 70%; width: 32%; height: 24%; transform: rotate(-7deg); z-index: 4; }
-.with-outer .p-acc1   { left: 68%; top: 44%; width: 28%; height: 22%; transform: rotate(6deg);  z-index: 2; }
-.with-outer .p-acc2   { left: 2%;  top: 58%; width: 24%; height: 20%; transform: rotate(-6deg); z-index: 2; }
-
-/* 아우터 없는 착장(여름 등): 상의 중심 */
-.no-outer .p-top    { left: 16%; top: 4%;  width: 50%; height: 42%; transform: rotate(-2deg); z-index: 2; }
-.no-outer .p-bottom { left: 30%; top: 38%; width: 44%; height: 54%; transform: rotate(1deg);  z-index: 1; }
-.no-outer .p-shoes  { left: 66%; top: 68%; width: 30%; height: 24%; transform: rotate(-7deg); z-index: 3; }
-.no-outer .p-acc1   { left: 68%; top: 14%; width: 26%; height: 22%; transform: rotate(6deg);  z-index: 2; }
-.no-outer .p-acc2   { left: 4%;  top: 56%; width: 24%; height: 20%; transform: rotate(-6deg); z-index: 2; }
 
 .outfit-card {
   background: var(--card);

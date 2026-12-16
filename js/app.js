@@ -270,30 +270,14 @@ function renderOutfits(seasonKey) {
   );
 }
 
-// 콜라주 조각: 누끼(배경 제거) 사진 가정, 없으면 약어 플레이스홀더
-function collagePieceHTML(itemId, pos) {
-  const item = ITEM_BY_ID[itemId];
-  if (!item) return "";
-  const abbr = CAT_BY_KEY[item.category]?.icon || "ITEM";
-  const inner = item.img
-    ? `<img src="${esc(item.img)}" alt="${esc(item.name)}" loading="lazy"
-        onerror="this.outerHTML='<div class=\\'ph\\'>${abbr}</div>'">`
-    : `<div class="ph">${abbr}</div>`;
-  return `<div class="c-piece ${pos}">${inner}</div>`;
-}
-
-// 코디 콜라주: 한 캔버스 위에 실제 착장처럼 겹쳐 배치
-// 아우터(뒤) ← 상의(앞) 겹침, 그 아래 하의, 신발은 하단, 악세사리는 빈 곳
-function collageHTML(o) {
-  const acc = o.acc || [];
+// 코디 완성 이미지 한 장: img/outfits/<코디id>.jpg
+// 코디 추천 시 아이템 사진을 합성해 만든 이미지를 이 경로에 넣으면 표시됨
+function outfitImageHTML(o) {
+  const src = o.img || `img/outfits/${o.id}.jpg`;
   return `
-    <div class="collage ${o.outer ? "with-outer" : "no-outer"}">
-      ${o.outer ? collagePieceHTML(o.outer, "p-outer") : ""}
-      ${o.top ? collagePieceHTML(o.top, "p-top") : ""}
-      ${o.bottom ? collagePieceHTML(o.bottom, "p-bottom") : ""}
-      ${o.shoes ? collagePieceHTML(o.shoes, "p-shoes") : ""}
-      ${acc[0] ? collagePieceHTML(acc[0], "p-acc1") : ""}
-      ${acc[1] ? collagePieceHTML(acc[1], "p-acc2") : ""}
+    <div class="outfit-hero">
+      <img src="${esc(src)}" alt="${esc(o.title)}" loading="lazy"
+        onerror="this.outerHTML='<div class=\\'ph\\'>코디 이미지 준비중</div>'">
     </div>`;
 }
 
@@ -318,7 +302,7 @@ function renderOutfitDetail(seasonKey, outfitId) {
        </div>`
     : "";
   $app.innerHTML = `
-    ${collageHTML(o)}
+    ${outfitImageHTML(o)}
     <div class="outfit-card">
       <div class="outfit-head">
         <div class="o-title">${esc(o.title)}</div>
