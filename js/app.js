@@ -234,6 +234,14 @@ function outfitRowHTML(slotLabel, itemId) {
     </div>`;
 }
 
+// 코디 요약 한 줄: 아우터 + 상의 + 하의 + 신발 + 악세사리 순
+function outfitSummary(o) {
+  const names = [o.outer, o.top, o.bottom, o.shoes, ...(o.acc || [])]
+    .map((id) => ITEM_BY_ID[id]?.name)
+    .filter(Boolean);
+  return names.join(" + ");
+}
+
 function renderOutfits(seasonKey) {
   const season = SEASON_BY_KEY[seasonKey];
   if (!season) return renderSeasonGrid();
@@ -244,39 +252,58 @@ function renderOutfits(seasonKey) {
     $app.innerHTML = `<div class="empty">아직 ${season.label} 코디가 없어요</div>`;
     return;
   }
-  const cards = outfits
-    .map((o) => {
-      // 표기 순서: 아우터 + 상의 + 하의 + 가방/머플러 + 양말 + 신발
-      const accRows = (o.acc || [])
-        .map((id) => {
-          const slot = ITEM_BY_ID[id]?.category === "bag" ? "가방" : "머플러";
-          return outfitRowHTML(slot, id);
-        })
-        .join("");
-      const socksRow = o.socks
-        ? `<div class="outfit-row">
-             <div class="slot">양말</div>
-             <div class="mini-thumb placeholder">SOCK</div>
-             <div class="o-item"><div class="n">${esc(o.socks)}</div></div>
-           </div>`
-        : "";
-      return `
-        <div class="outfit-card">
-          <div class="outfit-head">
-            <div class="o-title">${esc(o.title)}</div>
-            <div class="o-temp">${esc(o.temp)}</div>
-          </div>
-          ${o.outer ? outfitRowHTML("아우터", o.outer) : ""}
-          ${o.top ? outfitRowHTML("상의", o.top) : ""}
-          ${o.bottom ? outfitRowHTML("하의", o.bottom) : ""}
-          ${accRows}
-          ${socksRow}
-          ${o.shoes ? outfitRowHTML("신발", o.shoes) : ""}
-          ${o.note ? `<div class="outfit-note">${esc(o.note)}</div>` : ""}
-        </div>`;
+  const rows = outfits
+    .map(
+      (o) => `
+      <button class="outfit-summary" data-go="outfits/${seasonKey}/${o.id}">
+        <div class="outfit-head">
+          <div class="o-title">${esc(o.title)}</div>
+          <div class="o-temp">${esc(o.temp)}</div>
+        </div>
+        <div class="o-items">${esc(outfitSummary(o))}</div>
+      </button>`
+    )
+    .join("");
+  $app.innerHTML = `<div class="season-desc">${season.desc} 추천</div>${rows}`;
+  $app.querySelectorAll("[data-go]").forEach((el) =>
+    el.addEventListener("click", () => navigate(el.dataset.go))
+  );
+}
+
+function renderOutfitDetail(seasonKey, outfitId) {
+  const season = SEASON_BY_KEY[seasonKey];
+  const o = WARDROBE_OUTFITS.find((x) => x.id === outfitId && x.season === seasonKey);
+  if (!season || !o) return renderOutfits(seasonKey);
+  setChrome(esc(o.title), `outfits/${seasonKey}`);
+
+  // 표기 순서: 아우터 + 상의 + 하의 + 가방/머플러 + 양말 + 신발
+  const accRows = (o.acc || [])
+    .map((id) => {
+      const slot = ITEM_BY_ID[id]?.category === "bag" ? "가방" : "머플러";
+      return outfitRowHTML(slot, id);
     })
     .join("");
-  $app.innerHTML = `<div class="season-desc">${season.desc} 추천</div>${cards}`;
+  const socksRow = o.socks
+    ? `<div class="outfit-row">
+         <div class="slot">양말</div>
+         <div class="mini-thumb placeholder">SOCK</div>
+         <div class="o-item"><div class="n">${esc(o.socks)}</div></div>
+       </div>`
+    : "";
+  $app.innerHTML = `
+    <div class="outfit-card">
+      <div class="outfit-head">
+        <div class="o-title">${esc(o.title)}</div>
+        <div class="o-temp">${esc(o.temp)}</div>
+      </div>
+      ${o.outer ? outfitRowHTML("아우터", o.outer) : ""}
+      ${o.top ? outfitRowHTML("상의", o.top) : ""}
+      ${o.bottom ? outfitRowHTML("하의", o.bottom) : ""}
+      ${accRows}
+      ${socksRow}
+      ${o.shoes ? outfitRowHTML("신발", o.shoes) : ""}
+      ${o.note ? `<div class="outfit-note">${esc(o.note)}</div>` : ""}
+    </div>`;
 }
 
 function sortedAnalysis() {
@@ -342,13 +369,13 @@ $back.addEventListener("click", () => {
 });
 
 function route() {
-  const [page, param] = location.hash.replace(/^#/, "").split("/");
+  const [page, param, param2] = location.hash.replace(/^#/, "").split("/");
   switch (page) {
     case "list":
       param ? renderItemList(param) : renderCategoryGrid();
       break;
     case "outfits":
-      param ? renderOutfits(param) : renderSeasonGrid();
+      param2 ? renderOutfitDetail(param, param2) : param ? renderOutfits(param) : renderSeasonGrid();
       break;
     case "analysis":
       param ? renderAnalysisDetail(param) : renderAnalysisList();
