@@ -270,6 +270,33 @@ function renderOutfits(seasonKey) {
   );
 }
 
+// 콜라주 셀: 이미지가 있으면 사진, 없으면 카테고리 약어 플레이스홀더
+function collageCellHTML(itemId, area) {
+  const item = ITEM_BY_ID[itemId];
+  if (!item) return "";
+  const abbr = CAT_BY_KEY[item.category]?.icon || "ITEM";
+  const inner = item.img
+    ? `<img src="${esc(item.img)}" alt="${esc(item.name)}" loading="lazy"
+        onerror="this.outerHTML='<div class=\\'ph\\'>${abbr}</div>'">`
+    : `<div class="ph">${abbr}</div>`;
+  return `<div class="c-cell ${area}">${inner}</div>`;
+}
+
+// 코디 콜라주: 아우터 크게 + 상의/하의, 아래 줄에 신발·악세사리
+function collageHTML(o) {
+  const strip = [o.shoes, ...(o.acc || [])]
+    .filter(Boolean)
+    .map((id) => collageCellHTML(id, ""))
+    .join("");
+  return `
+    <div class="collage ${o.outer ? "with-outer" : "no-outer"}">
+      ${o.outer ? collageCellHTML(o.outer, "c-outer") : ""}
+      ${o.top ? collageCellHTML(o.top, "c-top") : ""}
+      ${o.bottom ? collageCellHTML(o.bottom, "c-bottom") : ""}
+      ${strip ? `<div class="c-strip">${strip}</div>` : ""}
+    </div>`;
+}
+
 function renderOutfitDetail(seasonKey, outfitId) {
   const season = SEASON_BY_KEY[seasonKey];
   const o = WARDROBE_OUTFITS.find((x) => x.id === outfitId && x.season === seasonKey);
@@ -291,6 +318,7 @@ function renderOutfitDetail(seasonKey, outfitId) {
        </div>`
     : "";
   $app.innerHTML = `
+    ${collageHTML(o)}
     <div class="outfit-card">
       <div class="outfit-head">
         <div class="o-title">${esc(o.title)}</div>
