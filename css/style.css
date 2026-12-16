@@ -1,0 +1,361 @@
+:root {
+  --bg: #f5f2ed;
+  --card: #ffffff;
+  --ink: #2e2a26;
+  --ink-soft: #6f675e;
+  --line: #e4ded5;
+  --accent: #5d6b53;       /* 올리브 */
+  --accent-soft: #eef0ea;
+  --brown: #8a6f55;
+  --radius: 14px;
+  --shadow: 0 1px 4px rgba(46, 42, 38, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Noto Sans KR", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+/* ---------- 상단 바 ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px calc(12px);
+  padding-top: calc(14px + env(safe-area-inset-top));
+  background: rgba(245, 242, 237, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar h1 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.back-btn {
+  border: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.back-btn.hidden { display: none; }
+
+main { padding: 16px; }
+
+/* ---------- 메인 메뉴 ---------- */
+.home-hero {
+  padding: 20px 4px 24px;
+}
+.home-hero .hello {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+.home-hero .sub {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.menu-list { display: flex; flex-direction: column; gap: 12px; }
+
+.menu-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+}
+.menu-card:active { transform: scale(0.985); }
+.menu-card .icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.menu-card .label { font-weight: 700; font-size: 1.02rem; }
+.menu-card .desc { color: var(--ink-soft); font-size: 0.82rem; margin-top: 3px; }
+.menu-card .arrow { margin-left: auto; color: var(--ink-soft); }
+
+/* ---------- 그리드 선택 (카테고리 / 계절) ---------- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.tile {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 14px;
+  text-align: center;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.tile:active { transform: scale(0.97); }
+.tile .t-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+.tile .t-label { font-weight: 700; margin-top: 8px; }
+.tile .t-count { color: var(--ink-soft); font-size: 0.78rem; margin-top: 3px; }
+
+/* ---------- 아이템 리스트 ---------- */
+.sub-heading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: 20px 2px 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.sub-heading:first-child { margin-top: 4px; }
+
+.item-card {
+  display: flex;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+
+.thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  object-fit: cover;
+  background: var(--accent-soft);
+}
+.thumb.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+.item-info { min-width: 0; flex: 1; }
+.item-info .brand { font-size: 0.75rem; color: var(--ink-soft); }
+.item-info .name { font-weight: 700; font-size: 0.95rem; margin-top: 1px; }
+.item-info .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+  align-items: center;
+}
+.chip {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.chip .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.12);
+  display: inline-block;
+}
+.item-info .note {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+/* ---------- 코디 카드 ---------- */
+.season-desc { color: var(--ink-soft); font-size: 0.82rem; margin: 2px 2px 14px; }
+
+.outfit-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 14px;
+  margin-bottom: 14px;
+}
+.outfit-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.outfit-head .o-title { font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; }
+.outfit-head .o-temp {
+  font-size: 0.72rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.outfit-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px dashed var(--line);
+}
+.outfit-row:first-of-type { border-top: none; }
+.outfit-row .slot {
+  width: 48px;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+.outfit-row .mini-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--accent-soft);
+  flex-shrink: 0;
+}
+.outfit-row .mini-thumb.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+.outfit-row .o-item { min-width: 0; }
+.outfit-row .o-item .n { font-size: 0.86rem; font-weight: 600; }
+.outfit-row .o-item .c { font-size: 0.72rem; color: var(--ink-soft); margin-top: 1px; }
+
+.outfit-note {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 10px 12px;
+  line-height: 1.5;
+}
+
+/* ---------- 분석 ---------- */
+.analysis-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 14px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.analysis-item:active { transform: scale(0.985); }
+.analysis-item .a-date { font-size: 0.75rem; color: var(--accent); font-weight: 700; }
+.analysis-item .a-title { font-weight: 800; margin-top: 4px; font-size: 1rem; }
+.analysis-item .a-summary { font-size: 0.82rem; color: var(--ink-soft); margin-top: 6px; line-height: 1.5; }
+
+.analysis-detail .a-date { font-size: 0.8rem; color: var(--accent); font-weight: 700; }
+.analysis-detail h2 { font-size: 1.25rem; letter-spacing: -0.02em; margin: 6px 0 8px; }
+.analysis-detail .a-summary { color: var(--ink-soft); font-size: 0.88rem; line-height: 1.55; }
+
+.analysis-section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  margin-top: 14px;
+}
+.analysis-section h3 {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: var(--brown);
+}
+.analysis-section ul { list-style: none; }
+.analysis-section li {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  padding: 5px 0 5px 14px;
+  position: relative;
+  border-top: 1px dashed var(--line);
+}
+.analysis-section li:first-child { border-top: none; }
+.analysis-section li::before {
+  content: "·";
+  position: absolute;
+  left: 2px;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.empty {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 48px 0;
+  font-size: 0.9rem;
+}
