@@ -202,16 +202,19 @@ function itemCardHTML(i) {
 
 function renderSeasonGrid() {
   setChrome("추천 코디", "home");
-  const tiles = WARDROBE_SEASONS.map((s) => {
+  const rows = WARDROBE_SEASONS.map((s) => {
     const n = WARDROBE_OUTFITS.filter((o) => o.season === s.key).length;
     return `
-      <button class="tile" data-go="outfits/${s.key}">
-        <div class="t-icon">${s.icon}</div>
-        <div class="t-label">${s.label}</div>
-        <div class="t-count">${n}개 · ${s.desc}</div>
+      <button class="menu-card" data-go="outfits/${s.key}">
+        <div class="icon">${s.icon}</div>
+        <div>
+          <div class="label">${s.label}</div>
+          <div class="desc">코디 ${n}개 · ${s.desc}</div>
+        </div>
+        <div class="arrow">›</div>
       </button>`;
   }).join("");
-  $app.innerHTML = `<div class="grid-2">${tiles}</div>`;
+  $app.innerHTML = `<div class="menu-list">${rows}</div>`;
   $app.querySelectorAll("[data-go]").forEach((el) =>
     el.addEventListener("click", () => navigate(el.dataset.go))
   );

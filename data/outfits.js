@@ -2,10 +2,10 @@
 // 표기 순서: 아우터 + 상의 + 하의 + 가방/머플러 + 양말 + 신발
 // 겨울 기준 -10~5도 (추위를 덜 타는 체질 반영)
 const WARDROBE_SEASONS = [
-  { key: "winter", label: "겨울", icon: "WIN", desc: "-10~5도 기준" },
   { key: "spring", label: "봄", icon: "SPR", desc: "10~18도 기준" },
   { key: "summer", label: "여름", icon: "SUM", desc: "23도 이상" },
   { key: "fall", label: "가을", icon: "FAL", desc: "5~15도 기준" },
+  { key: "winter", label: "겨울", icon: "WIN", desc: "-10~5도 기준" },
 ];
 
 const WARDROBE_OUTFITS = [
