@@ -199,8 +199,11 @@ main { padding: 16px; }
   height: 72px;
   border-radius: 10px;
   flex-shrink: 0;
-  object-fit: cover;
-  background: var(--accent-soft);
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 4px;
+  box-sizing: border-box;
 }
 .thumb.placeholder {
   display: flex;
@@ -342,8 +345,11 @@ main { padding: 16px; }
   width: 42px;
   height: 42px;
   border-radius: 8px;
-  object-fit: cover;
-  background: var(--accent-soft);
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 2px;
+  box-sizing: border-box;
   flex-shrink: 0;
 }
 .outfit-row .mini-thumb.placeholder {
