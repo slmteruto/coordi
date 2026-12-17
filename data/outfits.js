@@ -61,6 +61,18 @@ const WARDROBE_OUTFITS = [
     note: "연한 코트 + 브라운 니트에 흑청·블랙 미카엘로 아래쪽 무게를 잡음.",
   },
 
+  {
+    id: "winter_06", season: "winter", title: "플란넬 더플 데일리", temp: "-3~5도",
+    outer: "ourselves_dufflecoat_darknavy",
+    top: "bellier_flannel_brownblack",
+    bottom: "ourselves_onewash_blackdenim",
+    acc: [],
+    socks: "그레이",
+    shoes: "rof_germantrainer_panna",
+    note: "네이비-브라운-흑청의 어두운 조합에 Panna 독일군으로 밝은 포인트. 콜라주 테스트 코디.",
+    img: "img/outfits/winter_06.png",
+  },
+
   // ===== 가을 =====
   {
     id: "fall_01", season: "fall", title: "M65 아메카지", temp: "5~12도",

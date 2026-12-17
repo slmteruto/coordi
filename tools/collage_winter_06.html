@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>collage winter_06</title>
+<style>
+  body { margin: 0; background: #888; }
+  /* 콜라주 캔버스: 이 div를 스크린샷으로 떠서 img/outfits/winter_06.png 로 저장 */
+  #canvas {
+    position: relative;
+    width: 1080px;
+    height: 1350px;
+    background: #fff;
+    overflow: hidden;
+  }
+  #canvas img {
+    position: absolute;
+    /* KREAM 스타일 흰 스티커 테두리 */
+    filter:
+      drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff)
+      drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff)
+      drop-shadow(0 10px 18px rgba(0,0,0,0.18));
+  }
+  .coat    { left: 30px;  top: 50px;  height: 850px; transform: rotate(-3deg); z-index: 1; }
+  .flannel { left: 520px; top: 60px;  width: 520px;  transform: rotate(2.5deg); z-index: 2; }
+  .denim   { left: 300px; top: 560px; height: 740px; transform: rotate(1deg);  z-index: 3; }
+  .shoes   { left: 660px; top: 1030px; width: 400px; transform: rotate(-6deg); z-index: 4; }
+</style>
+</head>
+<body>
+  <div id="canvas">
+    <img class="coat"    src="../img/outer/ourselves_dufflecoat_darknavy.png">
+    <img class="flannel" src="../img/top/bellier_flannel_brownblack.png">
+    <img class="denim"   src="../img/bottom/ourselves_onewash_blackdenim.png">
+    <img class="shoes"   src="../img/shoes/rof_germantrainer_panna.png">
+  </div>
+</body>
+</html>
