@@ -246,27 +246,49 @@ function outfitSummary(o) {
   return names.join(" + ");
 }
 
+// 코디의 최저온도 (temp 문자열의 첫 숫자, 예: "-10~0도" → -10)
+function minTempOf(o) {
+  const m = (o.temp || "").match(/-?\d+/);
+  return m ? parseInt(m[0], 10) : 99;
+}
+
 function renderOutfits(seasonKey) {
   const season = SEASON_BY_KEY[seasonKey];
   if (!season) return renderSeasonGrid();
   setChrome(`${season.label} 코디`, "outfits");
 
-  const outfits = WARDROBE_OUTFITS.filter((o) => o.season === seasonKey);
+  let outfits = WARDROBE_OUTFITS.filter((o) => o.season === seasonKey);
   if (!outfits.length) {
     $app.innerHTML = `<div class="empty">아직 ${season.label} 코디가 없어요</div>`;
     return;
   }
+
+  // 겨울: 최저온도 기준 따뜻한 코디부터 정렬하고 5도 단위 구분선을 넣는다
+  const useTempBands = seasonKey === "winter";
+  if (useTempBands) {
+    outfits = [...outfits].sort((a, b) => minTempOf(b) - minTempOf(a));
+  }
+
+  let lastBand = null;
   const rows = outfits
-    .map(
-      (o) => `
+    .map((o) => {
+      let divider = "";
+      if (useTempBands) {
+        const band = Math.ceil(minTempOf(o) / 5) * 5; // -3 → 0도 이하, -5 → -5도 이하
+        if (band !== lastBand) {
+          lastBand = band;
+          divider = `<div class="temp-divider">${band}도 이하</div>`;
+        }
+      }
+      return `${divider}
       <button class="outfit-summary" data-go="outfits/${seasonKey}/${o.id}">
         <div class="outfit-head">
           <div class="o-title">${esc(o.title)}</div>
           <div class="o-temp">${esc(o.temp)}</div>
         </div>
         <div class="o-items">${esc(outfitSummary(o))}</div>
-      </button>`
-    )
+      </button>`;
+    })
     .join("");
   $app.innerHTML = `<div class="season-desc">${season.desc} 추천</div>${rows}`;
   $app.querySelectorAll("[data-go]").forEach((el) =>
