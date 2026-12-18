@@ -246,10 +246,11 @@ function outfitSummary(o) {
   return names.join(" + ");
 }
 
-// 코디의 최저온도 (temp 문자열의 첫 숫자, 예: "-10~0도" → -10)
-function minTempOf(o) {
-  const m = (o.temp || "").match(/-?\d+/);
-  return m ? parseInt(m[0], 10) : 99;
+// 코디의 상한 온도 (temp 문자열의 마지막 숫자, 예: "-10~0도" → 0)
+// "이 온도 이하로 떨어지면 입는 코디" 기준으로 구간을 나눈다
+function maxTempOf(o) {
+  const m = (o.temp || "").match(/-?\d+/g);
+  return m ? parseInt(m[m.length - 1], 10) : 99;
 }
 
 function renderOutfits(seasonKey) {
@@ -263,10 +264,10 @@ function renderOutfits(seasonKey) {
     return;
   }
 
-  // 겨울: 최저온도 기준 따뜻한 코디부터 정렬하고 5도 단위 구분선을 넣는다
+  // 겨울: 상한 온도 기준 따뜻한 코디부터 정렬하고 5도 단위 구분선을 넣는다
   const useTempBands = seasonKey === "winter";
   if (useTempBands) {
-    outfits = [...outfits].sort((a, b) => minTempOf(b) - minTempOf(a));
+    outfits = [...outfits].sort((a, b) => maxTempOf(b) - maxTempOf(a));
   }
 
   let lastBand = null;
@@ -274,7 +275,7 @@ function renderOutfits(seasonKey) {
     .map((o) => {
       let divider = "";
       if (useTempBands) {
-        const band = Math.ceil(minTempOf(o) / 5) * 5; // -3 → 0도 이하, -5 → -5도 이하
+        const band = Math.ceil(maxTempOf(o) / 5) * 5; // 2~5도 → 5도 이하, 0도 → 0도 이하
         if (band !== lastBand) {
           lastBand = band;
           divider = `<div class="temp-divider">${band}도 이하</div>`;
