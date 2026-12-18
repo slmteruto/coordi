@@ -38,11 +38,15 @@ function thumbHTML(item, cls = "thumb") {
   if (!item || !item.img) {
     return `<div class="${cls} placeholder">${icon}</div>`;
   }
-  return `<img class="${cls}" src="${esc(item.img)}" alt="${esc(item.name)}" loading="lazy"
+  return `<img class="${cls}" src="${esc(withV(item.img))}" alt="${esc(item.name)}" loading="lazy"
     onerror="this.outerHTML='<div class=\\'${cls} placeholder\\'>${icon}</div>'">`;
 }
 
 function navigate(hash) { location.hash = hash; }
+
+// 이미지 캐시버스터: 사진을 교체/보정했을 때 숫자를 올리면 모든 기기에서 새로 받아온다
+const ASSET_V = 2;
+function withV(src) { return `${src}?v=${ASSET_V}`; }
 
 // ---------- 화면들 ----------
 function renderHome() {
@@ -276,7 +280,7 @@ function outfitImageHTML(o) {
   const src = o.img || `img/outfits/${o.id}.jpg`;
   return `
     <div class="outfit-hero">
-      <img src="${esc(src)}" alt="${esc(o.title)}" loading="lazy"
+      <img src="${esc(withV(src))}" alt="${esc(o.title)}" loading="lazy"
         onerror="this.outerHTML='<div class=\\'ph\\'>코디 이미지 준비중</div>'">
     </div>`;
 }
